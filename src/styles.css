@@ -1,20 +1,206 @@
-:root{--ink:#14324a;--bg:#f3f7f9;--teal:#0b7a75;--sun:#ffc247;--line:#dbe5ea}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans Variable',sans-serif}
-.app{display:flex;min-height:100vh}nav{width:220px;background:var(--ink);padding:20px 12px;display:flex;flex-direction:column;gap:4px}
-nav h1{color:#fff;font-size:1.3rem;margin:0 8px 16px}nav button{background:none;color:#cfe0ea;border:0;text-align:left}nav button.on{background:var(--sun);color:var(--ink);font-weight:800}
-main{flex:1;padding:24px;min-width:0}
-button,input,select{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-button{cursor:pointer;margin-right:4px}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--teal);color:#fff;border:0;font-weight:700}
-:focus-visible{outline:3px solid var(--sun)}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
-.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;align-items:end}
-label{display:flex;flex-direction:column;font-size:.85rem;font-weight:700;gap:4px}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
-.search{width:100%;margin-bottom:12px}
-.stats{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}.stats b{display:block;font-size:2rem}.hero{background:var(--teal);color:#fff}
-.row{display:flex;justify-content:space-between}em{color:#b3401f;font-style:normal;font-weight:800}
-.bill{display:grid;grid-template-columns:1fr 340px;gap:16px}.bill aside label{margin-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.item{display:flex;flex-direction:column;text-align:left;margin:0}
-.line{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:12px}.line input{width:100%}.line b{grid-column:1/-1}
-@media(max-width:800px){.app{flex-direction:column}nav{width:100%;flex-direction:row;overflow-x:auto}nav h1{display:none}.bill,.stats{grid-template-columns:1fr}main{padding:12px}}
-@media print{nav,.noprint,.scroll,.search{display:none}.print{border:0}.print .noprint{display:none}.print table{font-size:12px}}
+:root {
+  --ink: #14324a;
+  --bg: #f3f7f9;
+  --teal: #0b7a75;
+  --sun: #ffc247;
+  --line: #dbe5ea;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.5 "Nunito Sans Variable",
+    sans-serif;
+}
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+nav {
+  width: 220px;
+  background: var(--ink);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+nav h1 {
+  color: #fff;
+  font-size: 1.3rem;
+  margin: 0 8px 16px;
+}
+nav button {
+  background: none;
+  color: #cfe0ea;
+  border: 0;
+  text-align: left;
+}
+nav button.on {
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: 800;
+}
+main {
+  flex: 1;
+  padding: 24px;
+  min-width: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+button {
+  cursor: pointer;
+  margin-right: 4px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.primary {
+  background: var(--teal);
+  color: #fff;
+  border: 0;
+  font-weight: 700;
+}
+:focus-visible {
+  outline: 3px solid var(--sun);
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  font-weight: 700;
+  gap: 4px;
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.search {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+}
+.stats b {
+  display: block;
+  font-size: 2rem;
+}
+.hero {
+  background: var(--teal);
+  color: #fff;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+}
+em {
+  color: #b3401f;
+  font-style: normal;
+  font-weight: 800;
+}
+.bill {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+}
+.bill aside label {
+  margin-bottom: 8px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  margin: 0;
+}
+.line {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+.line input {
+  width: 100%;
+}
+.line b {
+  grid-column: 1/-1;
+}
+@media (max-width: 800px) {
+  .app {
+    flex-direction: column;
+  }
+  nav {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  nav h1 {
+    display: none;
+  }
+  .bill,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  main {
+    padding: 12px;
+  }
+}
+@media print {
+  nav,
+  .noprint,
+  .scroll,
+  .search {
+    display: none;
+  }
+  .print {
+    border: 0;
+  }
+  .print .noprint {
+    display: none;
+  }
+  .print table {
+    font-size: 12px;
+  }
+}
