@@ -53,10 +53,109 @@ function Dashboard() {
     </>
   );
 }
+// function Invoices() {
+//   const [list, load] = useData("/invoices");
+//   const [shop] = useData("/settings", {});
+//   const [open, setOpen] = useState(null);
+//   const cancel = (id) =>
+//     confirm("Cancel this invoice and return the stock?") &&
+//     api
+//       .post(`/invoices/${id}/cancel`)
+//       .then(() => {
+//         setOpen(null);
+//         load();
+//       })
+//       .catch(fail);
+//   return (
+//     <>
+//       <div className="card scroll">
+//         <table>
+//           <thead>
+//             <tr>
+//               <th>Invoice</th>
+//               <th>Date</th>
+//               <th>Customer</th>
+//               <th>Total</th>
+//               <th>Status</th>
+//               <th />
+//             </tr>
+//           </thead>
+//           <tbody>
+//             {list.map((i) => (
+//               <tr key={i.id}>
+//                 <td>{i.invoiceNo}</td>
+//                 <td>{new Date(i.createdAt).toLocaleString("en-IN")}</td>
+//                 <td>{i.customerName || "Walk-in"}</td>
+//                 <td>{rs(i.grandTotal)}</td>
+//                 <td>{i.status}</td>
+//                 <td>
+//                   <button onClick={() => setOpen(i)}>View</button>
+//                 </td>
+//               </tr>
+//             ))}
+//           </tbody>
+//         </table>
+//       </div>
+//       {open && (
+//         <div className="card print">
+//           <h2>{shop.shopName}</h2>
+//           <p>
+//             {shop.address} | GSTIN: {shop.gstin}
+//           </p>
+//           <p>
+//             <b>{open.invoiceNo}</b> {open.status} |{" "}
+//             {new Date(open.createdAt).toLocaleString("en-IN")} |{" "}
+//             {open.customerName} {open.customerMobile}
+//           </p>
+//           <table>
+//             <thead>
+//               <tr>
+//                 <th>Item</th>
+//                 <th>Qty</th>
+//                 <th>Rate</th>
+//                 <th>Discount</th>
+//                 <th>GST %</th>
+//                 <th>Amount</th>
+//               </tr>
+//             </thead>
+//             <tbody>
+//               {open.items.map((t) => (
+//                 <tr key={t.id}>
+//                   <td>{t.productName}</td>
+//                   <td>{t.quantity}</td>
+//                   <td>{rs(t.price)}</td>
+//                   <td>{rs(t.discount)}</td>
+//                   <td>{t.gstRate}</td>
+//                   <td>{rs(t.total)}</td>
+//                 </tr>
+//               ))}
+//             </tbody>
+//           </table>
+//           <p>
+//             Taxable {rs(open.taxable)} | CGST {rs(open.cgst)} | SGST{" "}
+//             {rs(open.sgst)} | IGST {rs(open.igst)}
+//           </p>
+//           <h3>Total {rs(open.grandTotal)}</h3>
+//           <div className="noprint">
+//             <button className="primary" onClick={() => print()}>
+//               Print
+//             </button>{" "}
+//             {open.status === "COMPLETED" && (
+//               <button onClick={() => cancel(open.id)}>Cancel invoice</button>
+//             )}
+//           </div>
+//         </div>
+//       )}
+//     </>
+//   );
+// }
+
+
 function Invoices() {
   const [list, load] = useData("/invoices");
   const [shop] = useData("/settings", {});
   const [open, setOpen] = useState(null);
+
   const cancel = (id) =>
     confirm("Cancel this invoice and return the stock?") &&
     api
@@ -66,6 +165,7 @@ function Invoices() {
         load();
       })
       .catch(fail);
+
   return (
     <>
       <div className="card scroll">
@@ -80,6 +180,7 @@ function Invoices() {
               <th />
             </tr>
           </thead>
+
           <tbody>
             {list.map((i) => (
               <tr key={i.id}>
@@ -89,66 +190,140 @@ function Invoices() {
                 <td>{rs(i.grandTotal)}</td>
                 <td>{i.status}</td>
                 <td>
-                  <button onClick={() => setOpen(i)}>View</button>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(i)}
+                  >
+                    View
+                  </button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      {/* INVOICE POPUP */}
       {open && (
-        <div className="card print">
-          <h2>{shop.shopName}</h2>
-          <p>
-            {shop.address} | GSTIN: {shop.gstin}
-          </p>
-          <p>
-            <b>{open.invoiceNo}</b> {open.status} |{" "}
-            {new Date(open.createdAt).toLocaleString("en-IN")} |{" "}
-            {open.customerName} {open.customerMobile}
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th>Qty</th>
-                <th>Rate</th>
-                <th>Discount</th>
-                <th>GST %</th>
-                <th>Amount</th>
-              </tr>
-            </thead>
-            <tbody>
-              {open.items.map((t) => (
-                <tr key={t.id}>
-                  <td>{t.productName}</td>
-                  <td>{t.quantity}</td>
-                  <td>{rs(t.price)}</td>
-                  <td>{rs(t.discount)}</td>
-                  <td>{t.gstRate}</td>
-                  <td>{rs(t.total)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p>
-            Taxable {rs(open.taxable)} | CGST {rs(open.cgst)} | SGST{" "}
-            {rs(open.sgst)} | IGST {rs(open.igst)}
-          </p>
-          <h3>Total {rs(open.grandTotal)}</h3>
-          <div className="noprint">
-            <button className="primary" onClick={() => print()}>
-              Print
-            </button>{" "}
-            {open.status === "COMPLETED" && (
-              <button onClick={() => cancel(open.id)}>Cancel invoice</button>
-            )}
+        <div
+          className="invoice-modal-overlay"
+          onClick={() => setOpen(null)}
+        >
+          <div
+            className="invoice-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="invoice-modal-header noprint">
+              <h3>Invoice Details</h3>
+
+              <button
+                type="button"
+                className="billing-close-btn"
+                onClick={() => setOpen(null)}
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="print invoice-print">
+              <h2>{shop.shopName}</h2>
+
+              <p>
+                {shop.address} | GSTIN: {shop.gstin}
+              </p>
+
+              <hr />
+
+              <p>
+                <b>Invoice:</b> {open.invoiceNo}
+              </p>
+
+              <p>
+                <b>Status:</b> {open.status}
+              </p>
+
+              <p>
+                <b>Date:</b>{" "}
+                {new Date(open.createdAt).toLocaleString("en-IN")}
+              </p>
+
+              <p>
+                <b>Customer:</b> {open.customerName || "Walk-in"}
+              </p>
+
+              <p>
+                <b>Mobile:</b> {open.customerMobile || "-"}
+              </p>
+
+              <div className="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Qty</th>
+                      <th>Rate</th>
+                      <th>Discount</th>
+                      <th>GST %</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {open.items.map((t) => (
+                      <tr key={t.id}>
+                        <td>{t.productName}</td>
+                        <td>{t.quantity}</td>
+                        <td>{rs(t.price)}</td>
+                        <td>{rs(t.discount)}</td>
+                        <td>{t.gstRate}</td>
+                        <td>{rs(t.total)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="invoice-summary">
+                <p>Taxable: {rs(open.taxable)}</p>
+                <p>CGST: {rs(open.cgst)}</p>
+                <p>SGST: {rs(open.sgst)}</p>
+                <p>IGST: {rs(open.igst)}</p>
+                <h3>Total: {rs(open.grandTotal)}</h3>
+              </div>
+            </div>
+
+            <div className="invoice-modal-actions noprint">
+              <button
+                type="button"
+                className="primary"
+                onClick={() => window.print()}
+              >
+                Print Invoice
+              </button>
+
+              {open.status === "COMPLETED" && (
+                <button
+                  type="button"
+                  onClick={() => cancel(open.id)}
+                >
+                  Cancel Invoice
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setOpen(null)}
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       )}
     </>
   );
 }
+
 function Settings() {
   const [s, , set] = useData("/settings", {});
   const save = (e) => {
